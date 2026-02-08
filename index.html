@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Be My Valentine?</title>
+    <style>
+        body { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Arial', sans-serif; 
+            background-color: #ffeef8; 
+            overflow: hidden; /* Prevents scrolling away from the button */
+            touch-action: manipulation;
+        }
+        h1 { color: #d63384; padding: 20px; }
+        .buttons { position: relative; width: 100%; height: 300px; }
+        button { 
+            padding: 15px 30px; 
+            font-size: 1.2rem; 
+            font-weight: bold;
+            cursor: pointer; 
+            border-radius: 50px; 
+            border: none; 
+            position: absolute; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        #yesBtn { 
+            background-color: #ff4d6d; 
+            color: white; 
+            left: 50%; 
+            top: 20%; 
+            transform: translateX(-110%); 
+        }
+        #noBtn { 
+            background-color: #888; 
+            color: white; 
+            left: 50%; 
+            top: 20%; 
+            transform: translateX(10%); 
+            transition: 0.1s ease; 
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Mi late but....Will you be my Valentine? 😏❤️</h1>
+    <img src="https://media.tenor.com/97_Y7S99Xv8AAAAi/milk-and-mocha-bear-hearts.gif" width="180">
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="celebrate()">YES</button>
+        <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()" onclick="moveButton()">NO</button>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // Calculate a random spot that keeps the button on the screen
+            const padding = 50;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transform = 'none'; // Removes the initial centering offset
+        }
+
+        function celebrate() {
+            document.body.innerHTML = `
+                <h1 style="color: #d63384;">Affi seh yes😅 I love you mama! ❤️</h1>
+                <img src="https://media.tenor.com/U0_Y0_L_p_AAAAAi/milk-and-mocha.gif" width="250">
+                <p style="font-size: 1.5rem; color: #ff4d6d;">I love you!</p>
+            `;
+        }
+    </script>
+</body>
+</html>
